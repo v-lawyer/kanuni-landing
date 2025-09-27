@@ -1,0 +1,242 @@
+---
+---
+
+<section id="installation" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">
+        Install in Seconds
+      </h2>
+      <p class="text-xl text-slate-600 dark:text-slate-400">
+        Choose your preferred installation method
+      </p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden">
+      <!-- Tab buttons -->
+      <div class="flex border-b border-slate-200 dark:border-slate-700">
+        <button
+          onclick="showTab('npm')"
+          id="npm-tab"
+          class="flex-1 px-6 py-4 text-center font-semibold transition-colors tab-button active"
+        >
+          <div class="flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M0 0v24h24v-24h-24zm13 12v-5h2v10h-8v-10h2v5h4z"/>
+            </svg>
+            npm
+          </div>
+        </button>
+        <button
+          onclick="showTab('homebrew')"
+          id="homebrew-tab"
+          class="flex-1 px-6 py-4 text-center font-semibold transition-colors tab-button"
+        >
+          <div class="flex items-center justify-center gap-2">
+            🍺 Homebrew
+          </div>
+        </button>
+        <button
+          onclick="showTab('curl')"
+          id="curl-tab"
+          class="flex-1 px-6 py-4 text-center font-semibold transition-colors tab-button"
+        >
+          <div class="flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            Shell Script
+          </div>
+        </button>
+        <button
+          onclick="showTab('binary')"
+          id="binary-tab"
+          class="flex-1 px-6 py-4 text-center font-semibold transition-colors tab-button"
+        >
+          <div class="flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+            </svg>
+            Direct Download
+          </div>
+        </button>
+      </div>
+
+      <!-- Tab content -->
+      <div class="p-8">
+        <!-- npm tab -->
+        <div id="npm-content" class="tab-content">
+          <div class="space-y-4">
+            <div class="text-slate-600 dark:text-slate-400">
+              Install Kanuni globally using npm (requires Node.js 18+)
+            </div>
+            <div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-4">
+              <code class="text-blue-500 dark:text-blue-400 font-mono">npm install -g @v-lawyer/kanuni</code>
+            </div>
+            <div class="flex items-start gap-2 text-sm text-slate-500">
+              <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              <span>Automatic updates, cross-platform support, and npm ecosystem integration</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- homebrew tab -->
+        <div id="homebrew-content" class="tab-content hidden">
+          <div class="space-y-4">
+            <div class="text-slate-600 dark:text-slate-400">
+              Install using Homebrew on macOS or Linux
+            </div>
+            <div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-4 space-y-2">
+              <code class="text-blue-500 dark:text-blue-400 font-mono block">brew tap v-lawyer/tap</code>
+              <code class="text-blue-500 dark:text-blue-400 font-mono block">brew install kanuni</code>
+            </div>
+            <div class="flex items-start gap-2 text-sm text-slate-500">
+              <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              <span>Native package management for macOS and Linux users</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- curl tab -->
+        <div id="curl-content" class="tab-content hidden">
+          <div class="space-y-4">
+            <div class="text-slate-600 dark:text-slate-400">
+              Quick installation with automatic platform detection
+            </div>
+            <div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-4">
+              <code class="text-blue-500 dark:text-blue-400 font-mono">curl -fsSL https://v-lawyer.ai/kanuni/install.sh | bash</code>
+            </div>
+            <div class="flex items-start gap-2 text-sm text-slate-500">
+              <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              <span>Zero dependencies, works on any Unix-like system</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- binary tab -->
+        <div id="binary-content" class="tab-content hidden">
+          <div class="space-y-4">
+            <div class="text-slate-600 dark:text-slate-400">
+              Download the latest binary for your platform
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a href="https://github.com/v-lawyer/kanuni-cli/releases/latest/download/kanuni-darwin-arm64.tar.gz"
+                 class="flex items-center justify-between p-4 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white">macOS (Apple Silicon)</div>
+                  <div class="text-sm text-slate-500">ARM64</div>
+                </div>
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                </svg>
+              </a>
+              <a href="https://github.com/v-lawyer/kanuni-cli/releases/latest/download/kanuni-darwin-x64.tar.gz"
+                 class="flex items-center justify-between p-4 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white">macOS (Intel)</div>
+                  <div class="text-sm text-slate-500">x64</div>
+                </div>
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                </svg>
+              </a>
+              <a href="https://github.com/v-lawyer/kanuni-cli/releases/latest/download/kanuni-linux-x64.tar.gz"
+                 class="flex items-center justify-between p-4 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white">Linux</div>
+                  <div class="text-sm text-slate-500">x64</div>
+                </div>
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                </svg>
+              </a>
+              <a href="https://github.com/v-lawyer/kanuni-cli/releases/latest/download/kanuni-windows-x64.zip"
+                 class="flex items-center justify-between p-4 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white">Windows</div>
+                  <div class="text-sm text-slate-500">x64</div>
+                </div>
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                </svg>
+              </a>
+            </div>
+            <div class="text-sm text-slate-500 mt-4">
+              <a href="https://github.com/v-lawyer/kanuni-cli/releases" target="_blank" rel="noopener" class="text-blue-500 hover:underline">
+                View all releases →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verification section -->
+    <div class="mt-8 p-6 bg-slate-100 dark:bg-slate-900 rounded-xl">
+      <h3 class="font-semibold text-slate-900 dark:text-white mb-3">Verify Installation</h3>
+      <div class="bg-white dark:bg-slate-800 rounded-lg p-4 font-mono text-sm">
+        <span class="text-green-400">$</span>
+        <span class="text-slate-700 dark:text-slate-300 ml-2">kanuni --version</span>
+        <div class="text-slate-500 dark:text-slate-400 mt-2">kanuni 0.1.0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  function showTab(tabName) {
+    // Hide all content
+    document.querySelectorAll('.tab-content').forEach(content => {
+      content.classList.add('hidden');
+    });
+
+    // Remove active class from all buttons
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.classList.remove('active');
+    });
+
+    // Show selected content
+    document.getElementById(`${tabName}-content`).classList.remove('hidden');
+
+    // Add active class to selected button
+    document.getElementById(`${tabName}-tab`).classList.add('active');
+  }
+</script>
+
+<style>
+  .tab-button {
+    color: rgb(100 116 139);
+    transition: color 0.15s ease-in-out;
+  }
+
+  .tab-button:hover {
+    color: rgb(51 65 85);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .tab-button {
+      color: rgb(148 163 184);
+    }
+
+    .tab-button:hover {
+      color: rgb(226 232 240);
+    }
+  }
+
+  .tab-button.active {
+    color: rgb(59 130 246);
+    border-bottom: 2px solid rgb(59 130 246);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .tab-button.active {
+      color: rgb(96 165 250);
+    }
+  }
+</style>
